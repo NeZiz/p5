@@ -1,0 +1,88 @@
+/* Base Styles (Mobile-first) */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #dedede;
+  padding: 5px;
+  margin: 15px;
+  font-size: 18px;
+  font-family: Arial, sans-serif;
+  color: #000;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2em;
+}
+
+p {
+  margin-bottom: 1em;
+}
+
+img {
+  width: 100%;
+  border: 5px solid blue;
+  border-radius: 20px;
+}
+
+figcaption {
+  text-align: center;
+  font-weight: bold;
+  padding: 5px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;  /* one column for mobile */
+  gap: 10px;
+}
+
+/* Tablet View */
+@media all and (min-width: 772px) {
+  .grid {
+    grid-template-columns: 1fr 1fr; /* two columns */
+  }
+
+  figure {
+    border-radius: 50%; /* circular images */
+    overflow: hidden;
+  }
+
+  .grid figure:last-child {
+    grid-column: span 2; /* last figure spans both columns */
+  }
+}
+
+/* Large Screen View */
+@media all and (min-width: 992px) {
+  figure {
+    border-radius: 0; /* remove circular shape */
+  }
+
+  .grid figure:nth-child(3n) {
+    grid-column: span 2; /* every 3rd spans 2 columns */
+  }
+}
+
+/* Accessibility: Prefers Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Accessibility: Dark Mode */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #111;
+    color: #eee;
+  }
+
+  figure {
+    background-color: #222;
+    color: #ffeb3b;
+    border: 2px solid black;
+  }
+}
